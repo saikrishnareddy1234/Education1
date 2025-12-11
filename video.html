@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Video Courses</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #dcc70a;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+      margin-top: 40px;
+    }
+
+    .video-section {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .video-card {
+      width: 300px;
+      position: relative;
+    }
+
+    .thumbnail {
+      width: 100%;
+      height: 180px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      object-fit: cover;
+      margin-right: 200px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .thumbnail:hover {
+  transform: scale(1.1); /* Slight zoom */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Shadow effect */
+}
+    .title {
+      margin: 8px 0;
+      font-weight: bold;
+      font-size: 16px;
+      color: #444;
+    }
+
+    .video-card iframe {
+      display: none;
+      width: 100%;
+      height: 180px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Frontend Courses</h2>
+  <div class="video-section">
+    <div class="video-card">
+      <div class="title">HTML</div>
+      <img src="images/html.png" class="thumbnail" onclick="playVideo(this, 'https://www.youtube.com/embed/HcOc7P5BMi4?si=5LCfvfDiv9E7vuya')">
+      <iframe allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <div class="title">CSS</div>
+      <img src="images/css.png" class="thumbnail" onclick="playVideo(this,  'https://www.youtube.com/embed/ESnrn1kAD4E?si=lym1l7IxFns4ROkk')">
+      <iframe allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <div class="title">JavaScript</div>
+      <img src="images/js.png" class="thumbnail" onclick="playVideo(this, 'https://www.youtube.com/embed/VlPiVmYuoqw?si=WInwZUuV_fuIH0e1')">
+      <iframe allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <div class="title">Bootstrap</div>
+      <img src="images/bootstrap.png" class="thumbnail" onclick="playVideo(this, 'https://www.youtube.com/embed/-qfEOE4vtxE')">
+      <iframe allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <div class="title">React.js</div>
+      <img src="images/reactjs.png" class="thumbnail" onclick="playVideo(this, 'https://www.youtube.com/embed/bMknfKXIFA8')">
+      <iframe allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <h2>Backend Courses</h2>
+  <div class="video-section">
+    <div class="video-card">
+      <div class="title">Node.js</div>
+      <img src="images/nodejs.png" class="thumbnail" onclick="playVideo(this, 'https://www.youtube.com/embed/TlB_eWDSMt4')">
+      <iframe allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <div class="title">Express.js</div>
+      <img src="images/expressjs.png" class="thumbnail" onclick="playVideo(this, 'https://www.youtube.com/embed/lY6icfhap2o')">
+      <iframe allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <div class="title">MongoDB</div>
+      <img src="images/mongodb.jpeg" class="thumbnail" onclick="playVideo(this, 'https://www.youtube.com/embed/J6mDkcqU_ZE?si=wedilvoHhWiTAdBj')">
+      <iframe allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <div class="title">PHP</div>
+      <img src="images/php.png" class="thumbnail" onclick="playVideo(this, 'https://www.youtube.com/embed/OK_JCtrrv-c')">
+      <iframe allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <div class="title">MySQL</div>
+      <img src="images/mysql.png" class="thumbnail" onclick="playVideo(this, 'https://www.youtube.com/embed/9ylj9NR0Lcg')">
+      <iframe allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <div class="title">Python Flask</div>
+      <img src="images/flask.png" class="thumbnail" onclick="playVideo(this, 'https://www.youtube.com/embed/Z1RJmh_OqeA')">
+      <iframe allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    function playVideo(img, url) {
+      const card = img.parentElement;
+      const iframe = card.querySelector('iframe');
+      iframe.src = url + "?autoplay=1";
+      iframe.style.display = "block";
+      img.style.display = "none";
+    }
+  </script>
+<div style="text-align: center; margin-top: 40px;">
+    <button onclick="window.location.href='notes.html'" style="
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #004080;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    " onmouseover="this.style.backgroundColor='#002f5f'" onmouseout="this.style.backgroundColor='#004080'">
+      Next
+    </button>
+  </div>
+</body>
+</html>
